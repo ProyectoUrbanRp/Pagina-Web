@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenido | LuxuryStore</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { background: #181824; color: #e6e6e6; font-family: 'Poppins', sans-serif; }
+    .auth-bg { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .auth-container { background: #232136; border-radius: 18px; box-shadow: 0 4px 32px #0003; padding: 40px 32px 32px 32px; max-width: 400px; width: 100%; margin: 40px auto; color: #e6e6e6; text-align: center; }
+    .auth-container h2 { margin-bottom: 18px; color: #FFD700; }
+    .auth-container form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+    .auth-container input, .auth-container textarea { padding: 12px; border-radius: 8px; border: 1.5px solid #393552; background: #181824; color: #e6e6e6; font-size: 1rem; outline: none; }
+    .auth-container button { background: #FFD700; color: #181824; border: none; border-radius: 8px; padding: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+    .auth-container button:hover { background: #7c3aed; color: #fff; }
+    .auth-switch { margin: 18px 0 0 0; color: #b9c0cc; cursor: pointer; text-decoration: underline; }
+    .auth-error { color: #ff5370; margin-top: 10px; font-size: 0.98rem; min-height: 22px; }
+    @media (max-width: 600px) { .auth-container { padding: 24px 8px; } }
+  </style>
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="auth-container" id="auth-container">
+        <div class="login-header" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h2>Bienvenido a LuxuryStore</h2>
+            <p>Inicia sesión o regístrate para acceder a tu panel.</p>
+          </div>
+          <a href="index.html" class="btn-primary" title="Volver a principal" style="display: flex; align-items: center; gap: 8px; font-size: 1rem; text-decoration: none;">
+            <i class="fa-solid fa-house"></i> Principal
+          </a>
+        </div>
+      <div id="auth-forms">
+        <!-- Formulario de inicio de sesión -->
+        <form id="login-form">
+          <input type="text" id="login-usuario" placeholder="Usuario o correo" required />
+          <input type="password" id="login-password" placeholder="Contraseña" required />
+          <button type="submit">Iniciar Sesión</button>
+          <div class="auth-error" id="login-error"></div>
+          <span class="auth-switch" onclick="showRegister()">¿No tienes cuenta? Regístrate</span>
+          <span class="auth-switch" onclick="alert('Función de recuperación próximamente')">¿Olvidaste tu contraseña?</span>
+        </form>
+        <!-- Formulario de registro (oculto por defecto) -->
+        <form id="register-form" style="display:none">
+          <input type="text" placeholder="Nombre completo" required />
+          <input type="email" placeholder="Correo electrónico" required />
+          <input type="tel" placeholder="Número de teléfono (opcional)" />
+          <input type="password" placeholder="Contraseña" required />
+          <textarea placeholder="Descripción o tipo de servicios que buscas (opcional)" rows="2"></textarea>
+          <button type="submit">Registrar Cuenta</button>
+          <div class="auth-error" id="register-error"></div>
+          <span class="auth-switch" onclick="showLogin()">¿Ya tienes cuenta? Inicia sesión</span>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    function showRegister() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('register-form').style.display = 'flex';
+    }
+    function showLogin() {
+      document.getElementById('register-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'flex';
+    }
+      // Lógica de login
+      document.getElementById('login-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const usuario = document.getElementById('login-usuario').value.trim();
+        const password = document.getElementById('login-password').value.trim();
+        const errorDiv = document.getElementById('login-error');
+        errorDiv.textContent = '';
+        try {
+          const res = await fetch('http://localhost:3000/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: usuario, password })
+          });
+          const data = await res.json();
+          if (res.ok && data.tipo === 'admin') {
+            window.location.href = 'admin.html';
+          } else if (res.ok && data.tipo === 'cliente') {
+            window.location.href = 'panel.html';
+          } else {
+            errorDiv.textContent = data.error || 'Credenciales incorrectas.';
+          }
+        } catch (err) {
+          errorDiv.textContent = 'Error al iniciar sesión.';
+        }
+      });
+
+      // Lógica de registro
+      document.getElementById('register-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('reg-nombre').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value.trim();
+        const errorDiv = document.getElementById('register-error');
+        errorDiv.textContent = '';
+        try {
+          const res = await fetch('http://localhost:3000/api/registro', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre, email, password })
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && data.tipo === 'admin') {
+            window.location.href = 'admin.html';
+          } else if (res.ok && data.ok && data.tipo === 'cliente') {
+            window.location.href = 'panel.html';
+          } else {
+            errorDiv.textContent = data.error || 'No se pudo registrar.';
+          }
+        } catch (err) {
+          errorDiv.textContent = 'Error al registrar.';
+        }
+      });
+    // Aquí puedes agregar la lógica de validación y conexión con tu backend
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Administración | LuxuryStore</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+  body { background: linear-gradient(135deg, #181824 0%, #232136 100%); color: #e6e6e6; font-family: 'Poppins', sans-serif; }
+  .admin-bg { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .admin-container { background: #232136; border-radius: 24px; box-shadow: 0 8px 40px #FFD70022; padding: 48px 36px 36px 36px; max-width: 1000px; width: 100%; margin: 40px auto; color: #e6e6e6; }
+  .admin-header { text-align: center; margin-bottom: 32px; }
+  .admin-header h2 { color: #FFD700; margin-bottom: 8px; font-size: 2.2rem; letter-spacing: 1px; }
+  .admin-header p { font-size: 1.1rem; color: #b9c0cc; }
+  .admin-list { margin-bottom: 32px; }
+  .admin-list table { width: 100%; border-collapse: separate; border-spacing: 0; background: #181824; border-radius: 18px; box-shadow: 0 4px 24px #FFD70011; overflow: hidden; }
+  .admin-list th, .admin-list td { padding: 14px 10px; border-bottom: 1px solid #393552; text-align: left; }
+  .admin-list th { background: #232136; color: #FFD700; font-size: 1.08rem; letter-spacing: 0.5px; }
+  .admin-list td.role { font-weight: bold; }
+  .admin-list select { padding: 6px 12px; border-radius: 8px; border: 1.5px solid #FFD700; background: #232136; color: #FFD700; font-weight: 600; }
+  .admin-list button { background: linear-gradient(90deg, #FFD700 0%, #FFB800 100%); color: #181824; border: none; border-radius: 10px; padding: 8px 16px; font-size: 1rem; font-weight: 700; cursor: pointer; margin: 0 4px; box-shadow: 0 2px 8px #FFD70022; transition: background 0.2s, color 0.2s; }
+  .admin-list button:hover { background: #7c3aed; color: #fff; }
+  .admin-list td { vertical-align: middle; }
+  .admin-list td.role select { min-width: 110px; }
+  .admin-list td::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; background: #FFD700; vertical-align: middle; }
+  .promo-section { margin-top: 40px; background: linear-gradient(135deg, #181824 60%, #232136 100%); border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px #FFD70011; }
+  .promo-section h3 { color: #7c3aed; margin-bottom: 12px; font-size: 1.2rem; }
+  .promo-section textarea { width: 100%; border-radius: 10px; border: 1.5px solid #FFD700; background: #232136; color: #e6e6e6; padding: 12px; margin-bottom: 14px; font-size: 1rem; }
+  .promo-section button { background: linear-gradient(90deg, #FFD700 0%, #FFB800 100%); color: #181824; border: none; border-radius: 10px; padding: 12px 24px; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px #FFD70022; transition: background 0.2s, color 0.2s; }
+  .promo-section button:hover { background: #7c3aed; color: #fff; }
+  @media (max-width: 900px) { .admin-container { padding: 24px 8px; } .admin-list th, .admin-list td { font-size: 0.98rem; } }
+  @media (max-width: 600px) { .admin-header h2 { font-size: 1.4rem; } .admin-container { padding: 12px 2px; } .promo-section { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="admin-dashboard-bg" style="min-height:100vh;display:flex;background:#181824;">
+    <aside class="admin-sidebar" style="width:220px;min-width:180px;background:#232136;display:flex;flex-direction:column;align-items:center;padding:32px 0 0 0;box-shadow:2px 0 24px #FFD70022;">
+      <div class="sidebar-brand" style="font-size:1.3rem;font-weight:700;color:#FFD700;margin-bottom:32px;display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-user-shield"></i> LuxuryStore Admin</div>
+      <nav style="width:100%;display:flex;flex-direction:column;gap:8px;">
+        <a href="#dashboard" class="active" style="color:#FFD700;background:#FFD70022;padding:12px 32px;border-radius:12px 0 0 12px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="#clientes" style="color:#e6e6e6;padding:12px 32px;border-radius:12px 0 0 12px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;"><i class="fa-solid fa-users"></i> Clientes</a>
+        <a href="#servicios" style="color:#e6e6e6;padding:12px 32px;border-radius:12px 0 0 12px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;"><i class="fa-solid fa-server"></i> Servicios</a>
+        <a href="#promociones" style="color:#e6e6e6;padding:12px 32px;border-radius:12px 0 0 12px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;"><i class="fa-solid fa-bullhorn"></i> Promociones</a>
+        <a href="index.html" style="color:#FFD700;padding:12px 32px;border-radius:12px 0 0 12px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;margin-top:32px;"><i class="fa-solid fa-house"></i> Principal</a>
+      </nav>
+    </aside>
+    <main class="admin-main" style="flex:1;padding:40px 32px 32px 32px;">
+      <section id="dashboard" style="margin-bottom:32px;">
+        <h2 style="color:#FFD700;font-size:2rem;margin-bottom:8px;"><i class="fa-solid fa-gauge-high"></i> Dashboard de Administración</h2>
+        <p style="color:#b9c0cc;font-size:1.08rem;margin-bottom:24px;">Bienvenido, <span id="admin-nombre">Administrador</span></p>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;">
+          <div style="background:#181824;border-radius:16px;box-shadow:0 4px 24px #FFD70011;padding:24px 18px;min-width:220px;flex:1 1 220px;">
+            <h3 style="color:#7c3aed;margin-bottom:10px;font-size:1.1rem;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-users"></i> Total Clientes</h3>
+            <p id="total-clientes" style="font-size:2rem;color:#FFD700;font-weight:700;">0</p>
+          </div>
+          <div style="background:#181824;border-radius:16px;box-shadow:0 4px 24px #FFD70011;padding:24px 18px;min-width:220px;flex:1 1 220px;">
+            <h3 style="color:#7c3aed;margin-bottom:10px;font-size:1.1rem;display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-server"></i> Servicios activos</h3>
+            <p id="total-servicios" style="font-size:2rem;color:#FFD700;font-weight:700;">0</p>
+          </div>
+        </div>
+      </section>
+      <section id="clientes" style="margin-bottom:32px;">
+        <h3 style="color:#FFD700;margin-bottom:18px;font-size:1.3rem;"><i class="fa-solid fa-users"></i> Gestión de Clientes</h3>
+        <div style="background:#181824;border-radius:16px;box-shadow:0 4px 24px #FFD70011;padding:18px;">
+          <table style="width:100%;border-collapse:separate;border-spacing:0;background:#181824;border-radius:18px;box-shadow:0 4px 24px #FFD70011;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Nombre</th>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Correo</th>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Rol</th>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Servicios</th>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Estado</th>
+                <th style="background:#232136;color:#FFD700;font-size:1.08rem;letter-spacing:0.5px;padding:14px 10px;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="clientes-lista">
+              <!-- Los clientes se cargarán aquí -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="promociones" style="margin-bottom:32px;">
+        <h3 style="color:#FFD700;margin-bottom:12px;font-size:1.2rem;"><i class="fa-solid fa-bullhorn"></i> Enviar promoción a clientes antiguos</h3>
+        <textarea id="promo-text" rows="2" placeholder="Escribe tu promoción aquí..." style="width:100%;border-radius:10px;border:1.5px solid #FFD700;background:#232136;color:#e6e6e6;padding:12px;margin-bottom:14px;font-size:1rem;"></textarea>
+        <button onclick="enviarPromocion()" style="background:linear-gradient(90deg,#FFD700 0%,#FFB800 100%);color:#181824;border:none;border-radius:10px;padding:12px 24px;font-size:1.08rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #FFD70022;transition:background 0.2s,color 0.2s;"><i class="fa-solid fa-paper-plane"></i> Enviar promoción</button>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Simulación de conexión a backend
+    async function obtenerClientes() {
+      // Conexión real al backend
+      try {
+        const res = await fetch('/api/clientes');
+        if (!res.ok) throw new Error('Error al obtener clientes');
+        return await res.json();
+      } catch (e) {
+        // Fallback de simulación si el backend no responde
+        return [
+          { nombre: "Juan Pérez", email: "juanperez@email.com", rol: "VIP", servicios: ["Hosting Web", "Sinusbot"], estado: "activo" },
+          { nombre: "Ana Gómez", email: "anagomez@email.com", rol: "Estándar", servicios: ["VPS"], estado: "suspendido" },
+          { nombre: "Luis Torres", email: "luistorres@email.com", rol: "Nuevo", servicios: [], estado: "activo" }
+        ];
+      }
+    }
+    async function cargarClientes() {
+      const clientes = await obtenerClientes();
+      const lista = document.getElementById('clientes-lista');
+      lista.innerHTML = '';
+      clientes.forEach((cliente, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><div style="display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-user"></i> <span>${cliente.nombre}</span></div></td>
+          <td><i class="fa-solid fa-envelope"></i> ${cliente.email}</td>
+          <td class="role">
+            <select onchange="cambiarRol(${idx}, this.value)">
+              <option value="VIP" ${cliente.rol==="VIP"?'selected':''}>VIP</option>
+              <option value="Estándar" ${cliente.rol==="Estándar"?'selected':''}>Estándar</option>
+              <option value="Nuevo" ${cliente.rol==="Nuevo"?'selected':''}>Nuevo</option>
+            </select>
+          </td>
+          <td>${cliente.servicios.length ? cliente.servicios.map(s=>`<span style='background:#FFD70022;color:#FFD700;padding:3px 8px;border-radius:8px;margin-right:4px;'>${s}</span>`).join('') : '-'}</td>
+          <td><span style="color:${cliente.estado==='activo'?'#FFD700':'#7c3aed'};font-weight:700;"><i class="fa-solid fa-circle"></i> ${cliente.estado}</span></td>
+          <td>
+            <button onclick="cambiarEstado(${idx}, 'activo')"><i class="fa-solid fa-check"></i></button>
+            <button onclick="cambiarEstado(${idx}, 'suspendido')"><i class="fa-solid fa-ban"></i></button>
+            <button onclick="eliminarCliente(${idx})"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        `;
+        lista.appendChild(tr);
+      });
+    }
+    async function cambiarRol(idx, nuevoRol) {
+      const clientes = await obtenerClientes();
+      const email = clientes[idx].email;
+      try {
+        const res = await fetch(`/api/clientes/${encodeURIComponent(email)}/rol`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rol: nuevoRol })
+        });
+        if (!res.ok) throw new Error('Error al cambiar rol');
+        alert(`Rol del cliente cambiado a: ${nuevoRol}`);
+        cargarClientes();
+      } catch (e) {
+        alert('No se pudo cambiar el rol.');
+      }
+    }
+    async function cambiarEstado(idx, estado) {
+      const clientes = await obtenerClientes();
+      const email = clientes[idx].email;
+      try {
+        const res = await fetch(`/api/clientes/${encodeURIComponent(email)}/estado`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ estado })
+        });
+        if (!res.ok) throw new Error('Error al cambiar estado');
+        alert(`Estado del cliente cambiado a: ${estado}`);
+        cargarClientes();
+      } catch (e) {
+        alert('No se pudo cambiar el estado.');
+      }
+    }
+    async function eliminarCliente(idx) {
+      const clientes = await obtenerClientes();
+      const email = clientes[idx].email;
+      if (!confirm('¿Seguro que deseas eliminar este cliente?')) return;
+      try {
+        const res = await fetch(`/api/clientes/${encodeURIComponent(email)}`, {
+          method: 'DELETE'
+        });
+        if (!res.ok) throw new Error('Error al eliminar cliente');
+        alert('Cliente eliminado.');
+        cargarClientes();
+      } catch (e) {
+        alert('No se pudo eliminar el cliente.');
+      }
+    }
+    function enviarPromocion() {
+      const promo = document.getElementById('promo-text').value;
+      if (promo.trim()) {
+        alert('Promoción enviada a clientes antiguos: ' + promo);
+      } else {
+        alert('Escribe una promoción antes de enviar.');
+      }
+    }
+    cargarClientes();
+  </script>
+</body>
+</html>

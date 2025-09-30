@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Cliente | LuxuryStore</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body { background: linear-gradient(135deg, #181824 0%, #232136 100%); color: #e6e6e6; font-family: 'Poppins', sans-serif; }
+    .user-dashboard-bg { min-height: 100vh; display: flex; }
+    .user-sidebar { background: #232136; width: 220px; min-width: 180px; padding: 32px 0 0 0; display: flex; flex-direction: column; align-items: center; box-shadow: 2px 0 24px #FFD70022; }
+    .sidebar-brand { font-size: 1.3rem; font-weight: 700; color: #FFD700; margin-bottom: 32px; display: flex; align-items: center; gap: 10px; }
+    .user-sidebar nav { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .user-sidebar nav a { color: #e6e6e6; text-decoration: none; font-weight: 600; padding: 12px 32px; border-radius: 12px 0 0 12px; transition: background 0.18s, color 0.18s; display: flex; align-items: center; gap: 10px; }
+    .user-sidebar nav a.active, .user-sidebar nav a:hover { background: #FFD70022; color: #FFD700; }
+    .user-main { flex: 1; padding: 40px 32px 32px 32px; }
+    .user-header h2 { color: #FFD700; font-size: 2rem; margin-bottom: 8px; }
+    .user-header p { color: #b9c0cc; font-size: 1.08rem; margin-bottom: 24px; }
+    .user-cards { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+    .user-card { background: #181824; border-radius: 16px; box-shadow: 0 4px 24px #FFD70011; padding: 24px 18px; min-width: 220px; flex: 1 1 220px; margin-bottom: 12px; }
+    .user-card h3 { color: #7c3aed; margin-bottom: 10px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .user-card ul { list-style: none; padding: 0; margin: 0; }
+    .user-card li { background: #232136; margin-bottom: 8px; padding: 10px; border-radius: 8px; color: #FFD700; font-weight: 600; }
+    .user-card p strong { color: #FFD700; }
+    .user-actions { text-align: right; margin-top: 18px; }
+    .btn-primary { background: linear-gradient(90deg, #FFD700 0%, #FFB800 100%); color: #181824; border: none; border-radius: 10px; padding: 12px 24px; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px #FFD70022; transition: background 0.2s, color 0.2s; }
+    .btn-primary:hover { background: #7c3aed; color: #fff; }
+    @media (max-width: 900px) { .user-dashboard-bg { flex-direction: column; } .user-sidebar { width: 100%; min-width: 0; flex-direction: row; justify-content: space-between; padding: 12px 0; } .user-main { padding: 24px 8px; } .user-cards { gap: 12px; } }
+    @media (max-width: 600px) { .user-header h2 { font-size: 1.2rem; } .user-main { padding: 8px 2px; } .user-card { padding: 12px 6px; min-width: 120px; } }
+  </style>
+</head>
+<body>
+  <div class="user-dashboard-bg">
+    <aside class="user-sidebar">
+      <div class="sidebar-brand"><i class="fa-solid fa-user-astronaut"></i> <span>LuxuryStore</span></div>
+      <nav>
+        <a href="#" class="active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="#perfil"><i class="fa-solid fa-id-card"></i> Perfil</a>
+        <a href="#servicios"><i class="fa-solid fa-server"></i> Servicios</a>
+        <a href="#solicitudes"><i class="fa-solid fa-plus"></i> Nueva Solicitud</a>
+        <a href="#" onclick="cerrarSesion()"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+      </nav>
+    </aside>
+    <main class="user-main" id="panel-container">
+      <section class="user-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <h2><i class="fa-solid fa-gauge-high"></i> Dashboard de Cliente</h2>
+          <p>Bienvenido, <span id="cliente-nombre">Usuario</span></p>
+        </div>
+        <button class="btn-primary" onclick="window.location.href='index.html'" title="Volver a principal" style="display: flex; align-items: center; gap: 8px; font-size: 1rem;">
+          <i class="fa-solid fa-house"></i> Principal
+        </button>
+      </section>
+      <section class="user-cards">
+        <div class="user-card">
+          <h3><i class="fa-solid fa-server"></i> Servicios activos</h3>
+          <ul id="servicios-lista"><li>No hay servicios registrados.</li></ul>
+        </div>
+        <div class="user-card">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial</h3>
+          <ul id="historial-lista"><li>No hay historial disponible.</li></ul>
+        </div>
+        <div class="user-card">
+          <h3><i class="fa-solid fa-id-card"></i> Perfil</h3>
+          <p><strong>Correo:</strong> <span id="cliente-email">correo@ejemplo.com</span></p>
+          <p><strong>Teléfono:</strong> <span id="cliente-telefono">-</span></p>
+          <p><strong>Descripción:</strong> <span id="cliente-descripcion">-</span></p>
+        </div>
+      </section>
+      <section class="user-actions">
+        <button class="btn-primary" onclick="nuevaSolicitud()"><i class="fa-solid fa-plus"></i> Nueva Solicitud</button>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Simulación de conexión a backend
+    async function obtenerDatosCliente() {
+      // Aquí se conectaría al backend real
+      // Simulación de datos
+      return {
+        nombre: "Juan Pérez",
+        email: "juanperez@email.com",
+        telefono: "3001234567",
+        descripcion: "Cliente interesado en hosting y bots de Discord",
+        servicios: [
+          "Hosting Web - WebPro",
+          "Sinusbot - MusicPlus"
+        ],
+        historial: [
+          "Registro - 2025-09-01",
+          "Contrató Hosting Web - 2025-09-02",
+          "Contrató Sinusbot - 2025-09-10"
+        ]
+      };
+    }
+    async function cargarPanel() {
+      const datos = await obtenerDatosCliente();
+      document.getElementById('cliente-nombre').textContent = datos.nombre;
+      document.getElementById('cliente-email').textContent = datos.email;
+      document.getElementById('cliente-telefono').textContent = datos.telefono || '-';
+      document.getElementById('cliente-descripcion').textContent = datos.descripcion || '-';
+      const lista = document.getElementById('servicios-lista');
+      lista.innerHTML = '';
+      if (datos.servicios && datos.servicios.length) {
+        datos.servicios.forEach(servicio => {
+          const li = document.createElement('li');
+          li.textContent = servicio;
+          lista.appendChild(li);
+        });
+      } else {
+        lista.innerHTML = '<li>No hay servicios registrados.</li>';
+      }
+      const historial = document.getElementById('historial-lista');
+      historial.innerHTML = '';
+      if (datos.historial && datos.historial.length) {
+        datos.historial.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          historial.appendChild(li);
+        });
+      } else {
+        historial.innerHTML = '<li>No hay historial disponible.</li>';
+      }
+    }
+    function nuevaSolicitud() {
+      alert('Función de nueva solicitud próximamente.');
+    }
+    function cerrarSesion() {
+      window.location.href = 'login.html';
+    }
+    cargarPanel();
+    // Aquí puedes conectar con tu backend real usando fetch/AJAX
+  </script>
+</body>
+</html>

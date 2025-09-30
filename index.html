@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxuryStore — Hosting, VPS & Voz</title>
+  <meta name="description" content="Venta de servicios digitales: Hosting, VPS, TeamSpeak, Sinusbot y Fulidas Premium con soporte 24/7 y baja latencia.">
+
+  <!-- Fuente e Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <!-- Script de Leaflet para el mapa -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+  <!-- Fondo animado -->
+  <div class="animated-bg">
+    <div class="floating-shape s1"></div>
+    <div class="floating-shape s2"></div>
+    <div class="floating-shape s3"></div>
+    <div class="floating-shape s4"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="navbar-brand">
+        <span class="brand-text">LuxuryStore</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#planes" class="nav-link-custom active">Planes</a>
+        <a href="#servicios" class="nav-link-custom">Servicios</a>
+        <a href="#mapa" class="nav-link-custom">Ubicaciones</a>
+        <a href="#contacto" class="nav-link-custom">Contacto</a>
+  <a href="login.html" class="btn-login" style="margin-left:16px;"><i class="fa-solid fa-user"></i> Iniciar sesión</a>
+      </nav>
+  <!-- Carrito mini eliminado -->
+      <button class="nav-toggle" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="badge"><i class="fa-solid fa-bolt"></i> Rendimiento de clase premium</div>
+        <h1>Hosting & VPS con <span class="gradient">baja latencia</span> y <span class="gradient">soporte 24/7</span></h1>
+        <p>Infraestructura global, protección Anti-DDoS y paneles modernos. Perfecto para proyectos web, comunidades y gaming.</p>
+        <div class="hero-actions">
+          <a href="#planes" class="btn-primary"><span>Ver Planes</span><i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#mapa" class="btn-ghost"><span>Ver Ubicaciones</span><i class="fa-solid fa-globe"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">99.9%</div>
+            <div class="lbl">SLA Uptime</div>
+          </div>
+          <div class="stat">
+            <div class="num">15+</div>
+            <div class="lbl">Regiones</div>
+          </div>
+          <div class="stat">
+            <div class="num">24/7</div>
+            <div class="lbl">Soporte</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-window">
+        <div class="win-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="win-title">Terminal</span>
+        </div>
+        <pre class="code"><code id="terminal"></code></pre>
+      </div>
+    </div>
+  </section>
+  <script>
+    // Terminal animada para Hero
+    const terminalLines = [
+      'sudo apt update',
+      '[OK] Repositorios actualizados',
+      'sudo apt install luxurystore-hosting',
+      '[OK] Hosting instalado',
+      'sudo apt install luxurystore-vps',
+      '[OK] VPS instalado',
+      'sudo apt install luxurystore-ts3',
+      '[OK] TeamSpeak 3 instalado',
+      'sudo apt install luxurystore-sinusbot',
+      '[OK] Sinusbot instalado',
+      'sudo apt install luxurystore-fulidas',
+      '[OK] Fulidas Premium instalado',
+      '',
+      'Servicios de LuxuryStore en funcionamiento ✔️'
+    ];
+    const terminal = document.getElementById('terminal');
+    let line = 0;
+    let char = 0;
+    function typeLine() {
+      if (line < terminalLines.length) {
+        if (char < terminalLines[line].length) {
+          terminal.textContent += terminalLines[line][char];
+          char++;
+          setTimeout(typeLine, 35);
+        } else {
+          terminal.textContent += '\n';
+          line++;
+          char = 0;
+          setTimeout(typeLine, 400);
+        }
+      }
+    }
+    typeLine();
+  </script>
+
+  <!-- Planes SIEMPRE visibles -->
+  <section id="planes" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge"><i class="fa-solid fa-star"></i> Planes</span>
+        <h2>Elige tu plan ideal</h2>
+        <p>Precios transparentes, alto rendimiento y soporte experto.</p>
+      </div>
+
+      <!-- HOSTING WEB -->
+  <div class="planes-section" id="hosting">
+        <h2><i class="fa-solid fa-globe"></i> Hosting Web</h2>
+        <p class="desc">Páginas, landings y tiendas ligeras.</p>
+        <div class="ventajas-grid">
+          <div class="ventaja-card"><i class="fa-solid fa-bolt"></i><span>NVMe ultrarrápido</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-lock"></i><span>SSL gratis automático</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-database"></i><span>Backups diarios</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Instalador 1-clic WordPress</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-shield-halved"></i><span>Anti-DDoS avanzado</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-headset"></i><span>Soporte 24/7 en español</span></div>
+        </div>
+        <div class="planes">
+          <div class="tarjeta">
+            <div class="etiqueta">Nuevo</div>
+            <h3>WebStart</h3>
+            <p class="precio">$5 / mes</p>
+            <ul>
+              <li>10 GB NVMe</li>
+              <li>SSL & HTTP/3</li>
+              <li>1 Sitio • 100GB Tráfico</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'WebStart', precio: 5, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta popular">
+            <div class="etiqueta">Popular</div>
+            <h3>WebPro</h3>
+            <p class="precio">$10 / mes</p>
+            <ul>
+              <li>50 GB NVMe</li>
+              <li>SSL & HTTP/3</li>
+              <li>5 Sitios • 500GB Tráfico</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'WebPro', precio: 10, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta">
+            <h3>WebUnlimited</h3>
+            <p class="precio">$20 / mes</p>
+            <ul>
+              <li>200 GB NVMe</li>
+              <li>SSL & HTTP/3</li>
+              <li>Sitios y tráfico ilimitados</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'WebUnlimited', precio: 20, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VPS NVMe -->
+  <div class="planes-section" id="vps">
+        <h2><i class="fa-solid fa-server"></i> VPS NVMe</h2>
+        <p class="desc">Potencia dedicada para proyectos serios.</p>
+        <div class="ventajas-grid">
+          <div class="ventaja-card"><i class="fa-solid fa-hdd"></i><span>Discos NVMe de alto rendimiento</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-terminal"></i><span>Acceso root completo</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-clone"></i><span>Snapshots y backups instantáneos</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-firewall"></i><span>Firewall y Anti-DDoS dedicado</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-gauge-high"></i><span>Panel de gestión propio</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-arrow-up-right-dots"></i><span>Escalado vertical sin migraciones</span></div>
+        </div>
+        <div class="planes">
+          <div class="tarjeta">
+            <h3>VPS Go</h3>
+            <p class="precio">$15 / mes</p>
+            <ul>
+              <li>2 vCPU • 4 GB RAM</li>
+              <li>80 GB NVMe</li>
+              <li>IPv4 + Anti-DDoS</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'VPS Go', precio: 15, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta popular">
+            <div class="etiqueta">Más vendido</div>
+            <h3>VPS Power</h3>
+            <p class="precio">$25 / mes</p>
+            <ul>
+              <li>4 vCPU • 8 GB RAM</li>
+              <li>160 GB NVMe</li>
+              <li>IPv4 + Anti-DDoS</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'VPS Power', precio: 25, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta">
+            <h3>VPS Ultra</h3>
+            <p class="precio">$45 / mes</p>
+            <ul>
+              <li>8 vCPU • 16 GB RAM</li>
+              <li>320 GB NVMe</li>
+              <li>IPv4 + Anti-DDoS</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'VPS Ultra', precio: 45, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TeamSpeak 3 -->
+  <div class="planes-section" id="teamspeak">
+        <h2><i class="fa-solid fa-headset"></i> TeamSpeak 3</h2>
+        <p class="desc">Voz estable para tu comunidad.</p>
+        <div class="ventajas-grid">
+          <div class="ventaja-card"><i class="fa-solid fa-shield-halved"></i><span>Anti-DDoS premium</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-database"></i><span>Backups automáticos</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-sliders"></i><span>Panel de administración web</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-music"></i><span>Soporte para bots de música</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-layer-group"></i><span>Canales y slots personalizables</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-headset"></i><span>Soporte técnico especializado</span></div>
+        </div>
+        <div class="planes">
+          <div class="tarjeta">
+            <h3>Comunidad</h3>
+            <p class="precio">$3 / mes</p>
+            <ul>
+              <li>50 slots</li>
+              <li>Anti-DDoS</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'Comunidad', precio: 3, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta popular">
+            <div class="etiqueta">Popular</div>
+            <h3>Clan</h3>
+            <p class="precio">$6 / mes</p>
+            <ul>
+              <li>128 slots</li>
+              <li>Anti-DDoS + backups</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'Clan', precio: 6, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta">
+            <h3>ProGamer</h3>
+            <p class="precio">$12 / mes</p>
+            <ul>
+              <li>512 slots</li>
+              <li>Anti-DDoS + backups + Sinusbot</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'ProGamer', precio: 12, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sinusbot -->
+      <div class="planes-section">
+        <h2><i class="fa-solid fa-music"></i> Sinusbot</h2>
+        <p class="desc">Bot de música para TS3/Discord.</p>
+        <div class="ventajas-grid">
+          <div class="ventaja-card"><i class="fa-brands fa-discord"></i><span>Integración TS3 y Discord</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-sliders"></i><span>Panel web intuitivo</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-music"></i><span>Auto-DJ y listas de reproducción</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-puzzle-piece"></i><span>Plugins y scripts personalizables</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-layer-group"></i><span>Múltiples instancias</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-headset"></i><span>Soporte técnico especializado</span></div>
+        </div>
+        <div class="planes">
+          <div class="tarjeta">
+            <h3>MusicLite</h3>
+            <p class="precio">$4 / mes</p>
+            <ul>
+              <li>Auto-DJ</li>
+              <li>Panel web</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'MusicLite', precio: 4, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta popular">
+            <div class="etiqueta">Popular</div>
+            <h3>MusicPlus</h3>
+            <p class="precio">$8 / mes</p>
+            <ul>
+              <li>Auto-DJ</li>
+              <li>Panel web</li>
+              <li>TS3/Discord</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'MusicPlus', precio: 8, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta">
+            <h3>MusicPro</h3>
+            <p class="precio">$12 / mes</p>
+            <ul>
+              <li>Auto-DJ</li>
+              <li>Panel web</li>
+              <li>TS3/Discord</li>
+              <li>24/7 Soporte</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'MusicPro', precio: 12, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fulidas Premium (Op7) -->
+      <div class="planes-section">
+        <h2><i class="fa-solid fa-gamepad"></i> Fulidas Premium (Op7)</h2>
+        <p class="desc">Paquetes digitales para Operation 7.</p>
+        <div class="ventajas-grid">
+          <div class="ventaja-card"><i class="fa-solid fa-bolt"></i><span>Activación inmediata</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-lock"></i><span>Gestión segura y privada</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-headset"></i><span>Soporte en español</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-arrows-rotate"></i><span>Actualizaciones automáticas</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-gift"></i><span>Bonos y extras VIP</span></div>
+          <div class="ventaja-card"><i class="fa-solid fa-user-check"></i><span>Atención personalizada</span></div>
+        </div>
+        <div class="planes">
+          <div class="tarjeta">
+            <h3>OP7 Básico</h3>
+            <p class="precio">$8 / mes</p>
+            <ul>
+              <li>Activación rápida</li>
+              <li>Gestión segura</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'OP7 Básico', precio: 8, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta popular">
+            <div class="etiqueta">Popular</div>
+            <h3>OP7 Intermedio</h3>
+            <p class="precio">$16 / mes</p>
+            <ul>
+              <li>Activación rápida</li>
+              <li>Gestión segura</li>
+              <li>Soporte Español</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'OP7 Intermedio', precio: 16, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+          <div class="tarjeta">
+            <h3>OP7 Premium</h3>
+            <p class="precio">$24 / mes</p>
+            <ul>
+              <li>Activación rápida</li>
+              <li>Gestión segura</li>
+              <li>Soporte Español</li>
+              <li>Extras VIP</li>
+            </ul>
+            <button onclick="agregarAlCarrito({nombre: 'OP7 Premium', precio: 24, cantidad: 1})"><i class="fa-solid fa-cart-shopping"></i> Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios adicionales (bandas) -->
+  <section id="servicios" class="section section-alt">
+    <div class="container services">
+      <div class="service fade-in"><i class="fa-solid fa-shield-halved"></i> Anti-DDoS siempre activo</div>
+      <div class="service fade-in"><i class="fa-solid fa-gauge-high"></i> NVMe & HTTP/3</div>
+      <div class="service fade-in"><i class="fa-solid fa-rotate"></i> Backups automáticos</div>
+      <div class="service fade-in"><i class="fa-solid fa-headset"></i> Soporte humano 24/7</div>
+      <div class="service fade-in"><i class="fa-brands fa-discord"></i> Desarrollo de bots de Discord</div>
+      <div class="service fade-in"><i class="fa-solid fa-robot"></i> Configuración de bots de Discord</div>
+      <div class="service fade-in"><i class="fa-solid fa-server"></i> Configuración de servidores de Discord</div>
+      <div class="service fade-in"><i class="fa-solid fa-gears"></i> Automatización y personalización avanzada</div>
+      <div class="service fade-in"><i class="fa-solid fa-user-shield"></i> Seguridad y roles personalizados</div>
+      <div class="service fade-in"><i class="fa-solid fa-users"></i> Gestión de comunidades Discord</div>
+      <div class="service fade-in"><i class="fa-solid fa-gamepad"></i> Venta De Servicios De Entretenimiento</div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge"><i class="fa-solid fa-comment-dots"></i> Testimonios</span>
+        <h2>Lo que opinan nuestros clientes</h2>
+      </div>
+      <div class="testimonios-grid">
+        <div class="testimonio">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 1" class="testi-avatar">
+          <div class="testi-nombre">Carlos G.</div>
+          <div class="testi-texto">“El soporte es rapidísimo y los bots de Discord funcionan perfecto. ¡Recomendado!”</div>
+        </div>
+        <div class="testimonio">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente 2" class="testi-avatar">
+          <div class="testi-nombre">María P.</div>
+          <div class="testi-texto">“Me ayudaron a automatizar mi servidor y ahora todo es más fácil. Excelente atención.”</div>
+        </div>
+        <div class="testimonio">
+          <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Cliente 3" class="testi-avatar">
+          <div class="testi-nombre">Luis F.</div>
+          <div class="testi-texto">“Contraté el hosting y la configuración de bots, todo fue rápido y seguro.”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badges de confianza -->
+  <section class="section section-badges">
+    <div class="container badges-grid">
+      <div class="badge-confianza"><i class="fa-solid fa-shield-check"></i> Garantía 100%</div>
+      <div class="badge-confianza"><i class="fa-solid fa-headset"></i> Soporte 24/7</div>
+      <div class="badge-confianza"><i class="fa-solid fa-lock"></i> Pago seguro</div>
+      <div class="badge-confianza"><i class="fa-solid fa-rocket"></i> Entrega inmediata</div>
+    </div>
+  </section>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/573001234567" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  </section>
+
+  <!-- Ubicaciones / Mapa -->
+  <section id="mapa" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge"><i class="fa-solid fa-globe"></i> Red Global</span>
+        <h2>Infraestructura en múltiples regiones</h2>
+        <p>Elige la ubicación más cercana a tus usuarios para menor ping.</p>
+      </div>
+      <div class="locations">
+        <aside class="loc-list">
+          <button class="loc-item" data-key="usa-east"><span class="dot"></span> USA Este (Virginia) — ~40ms</button>
+          <button class="loc-item" data-key="usa-west"><span class="dot"></span> USA Oeste (California) — ~55ms</button>
+          <button class="loc-item" data-key="brazil"><span class="dot"></span> Brasil (São Paulo) — ~60ms</button>
+          <button class="loc-item" data-key="germany"><span class="dot"></span> Alemania (Frankfurt) — ~35ms</button>
+          <button class="loc-item" data-key="uk"><span class="dot"></span> Reino Unido (Londres) — ~38ms</button>
+          <button class="loc-item" data-key="singapore"><span class="dot"></span> Singapur — ~85ms</button>
+          <button class="loc-item" data-key="japan"><span class="dot"></span> Japón (Tokio) — ~95ms</button>
+        </aside>
+        <div class="loc-map">
+          <div id="map" style="height: 350px; width: 100%;"></div>
+          <div class="map-note">Nota: Los tiempos de ping son aproximados.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <img src="luxury (2).png" alt="LuxuryStore" class="f-logo" />
+        <div>
+          <span class="brand-text">LuxuryStore</span>
+          <p>LuxuryStore © 2025. Todos los derechos reservados.</p>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Planes</h4>
+        <a href="#hosting">Hosting</a>
+        <a href="#vps">VPS</a>
+        <a href="#teamspeak">TeamSpeak</a>
+      </div>
+      <div class="f-col">
+        <h4>Servicios</h4>
+        <a href="#servicios">Sinusbot</a>
+        <a href="#servicios">Anti-DDoS</a>
+        <a href="#servicios">Soporte 24/7</a>
+      </div>
+      <div class="f-col">
+        <h4>Contacto</h4>
+        <a href="#">Email</a>
+        <a href="#">Soporte</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="copy">
+      Juan Camilo Ceo © 2025 LuxuryStore • Todos los derechos reservados
+    </div>
+  </footer>
+  <!-- Scripts -->
+  <script>
+    // Mapa Leaflet
+    const map = L.map('map').setView([20,0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    const locations = {
+      "usa-east":[37.4316,-78.6569],
+      "usa-west":[36.7783,-119.4179],
+      "brazil":[-23.5505,-46.6333],
+      "germany":[50.1109,8.6821],
+      "uk":[51.5074,-0.1278],
+      "singapore":[1.3521,103.8198],
+      "japan":[35.6895,139.6917]
+    };
+    // Limpieza de marcadores antes de agregar uno nuevo
+    let currentMarker = null;
+    document.querySelectorAll(".loc-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.key;
+        const latlng = locations[key];
+        map.setView(latlng,5);
+        if(currentMarker) map.removeLayer(currentMarker);
+        currentMarker = L.marker(latlng).addTo(map).bindPopup(btn.textContent).openPopup();
+      });
+    });
+  </script>
+  <script>
+    // Menú hamburguesa
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    // Sombra al hacer scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>
